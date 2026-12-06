@@ -1,0 +1,77 @@
+{
+    "name": "fabiomartins83/wordpress-laravel",
+    "description": "Projeto website com WordPress, Laravel Blade (Roots Acorn) e Vue.js",
+    "type": "project",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Fábio Martins"
+        }
+    ],
+    "repositories": [
+        {
+            "type": "composer",
+            "url": "https://wpackagist.org"
+        },
+        {
+            "type": "composer",
+            "url": "https://wp-languages.github.io"
+        }
+    ],
+    "require": {
+        "php": ">=8.2",
+        "composer/installers": "^2.0",
+        "johnpbloch/wordpress": "^6.7",
+        "roots/acorn": "^6.4",
+        "koodimonni/composer-dropin-installer": "^1.4",
+        "koodimonni-language/core-pt_br": "^6.7",
+        "wpackagist-theme/astra": "^4.8"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    },
+    "extra": {
+        "wordpress-install-dir": "wp",
+        "installer-paths": {
+            "wp-content/mu-plugins/{$name}/": [
+                "type:wordpress-muplugin"
+            ],
+            "wp-content/plugins/{$name}/": [
+                "type:wordpress-plugin"
+            ],
+            "wp-content/themes/{$name}/": [
+                "type:wordpress-theme"
+            ]
+        },
+        "dropin-paths": {
+            "wp-content/languages/": [
+                "vendor:koodimonni-language"
+            ],
+            "wp-content/languages/plugins/": [
+                "vendor:koodimonni-plugin-language"
+            ],
+            "wp-content/languages/themes/": [
+                "vendor:koodimonni-theme-language"
+            ]
+        }
+    },
+    "scripts": {
+        "post-autoload-dump": [
+            "Roots\\Acorn\\ComposerScripts::postAutoloadDump"
+        ]
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "preferred-install": "dist",
+        "sort-packages": true,
+        "allow-plugins": {
+            "composer/installers": true,
+            "johnpbloch/wordpress-core-installer": true,
+            "koodimonni/composer-dropin-installer": true
+        }
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}

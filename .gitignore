@@ -1,0 +1,10 @@
+/wp/
+/vendor/
+/wp-content/*
+!/wp-content/uploads
+!/wp-content/mu-plugins/
+/storage/*
+!/storage/.gitkeep
+/bootstrap/cache/*
+wp-config.php
+*.env
